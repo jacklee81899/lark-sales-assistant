@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/
+kb/**/*.md
+!kb/example/*.md
+helpcenters.json
+*.log
