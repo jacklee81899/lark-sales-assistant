@@ -1,0 +1,30 @@
+{
+  "name": "weekend-sales-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lark weekend auto-answer bot for Trading Support EN (based on the ofoxai/lark-claude-bot architecture)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "sync-wiki": "tsx scripts/sync-wiki.ts",
+    "export-history": "tsx scripts/export-history.ts",
+    "list-chats": "tsx scripts/list-chats.ts",
+    "sync-helpcenter": "tsx scripts/sync-helpcenter.ts",
+    "self-test": "tsx scripts/self-test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "@larksuiteoapi/node-sdk": "^1.45.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

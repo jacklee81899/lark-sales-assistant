@@ -1,0 +1,13 @@
+{
+  "_comment": "One entry per platform. chatIds = the Lark groups of that platform's Sales team. Rename to helpcenters.json.",
+  "platforms": [
+    {
+      "name": "Platform A",
+      "subdomain": "your-zendesk-subdomain",
+      "locale": "en-us",
+      "chatIds": ["oc_xxxxxxxxxxxxxxxx"],
+      "excludeCategories": ["Internal Training"],
+      "humanReviewTitles": "jurisdiction|restricted countr|compliance|compensation|refund|chargeback|risk"
+    }
+  ]
+}
