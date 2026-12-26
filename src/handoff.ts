@@ -56,7 +56,7 @@ function writePending(list: Pending[]): void {
 
 /** Returns true if the team was notified now, false if it was queued for the next shift. */
 export async function handOff(rootMessageId: string, reason: string, summary: string, chatId = '', askerId = ''): Promise<boolean> {
-  // Production: Trading Support EN opens the ticket and assigns an online agent (it queues if nobody is online)
+  // Production: the helpdesk bot opens the ticket and assigns an online agent (it queues if nobody is online)
   if (bridgeOn()) {
     bridgeEvent({ type: 'handoff', root: rootMessageId, chatId, askerId, reason, summary: summary.slice(0, 700) });
     return true;

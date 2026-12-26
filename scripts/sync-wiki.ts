@@ -1,5 +1,5 @@
 /**
- * Sync the Trading Support EN Lark Wiki into kb/wiki/ as Markdown files.
+ * Sync a Lark Wiki space into kb/wiki/ as Markdown files.
  * Reads every page (including sub-pages) through the Lark Open API, so it is complete and repeatable.
  *
  * Needs: the bot app added as a member (read) of the wiki space, and scopes wiki:wiki:readonly + docx:document:readonly.

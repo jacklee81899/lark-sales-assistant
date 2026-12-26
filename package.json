@@ -1,8 +1,8 @@
 {
-  "name": "weekend-sales-assistant",
-  "version": "0.1.0",
+  "name": "lark-sales-assistant",
+  "version": "1.0.0",
   "private": true,
-  "description": "Lark weekend auto-answer bot for Trading Support EN (based on the ofoxai/lark-claude-bot architecture)",
+  "description": "Bot-first Q&A assistant for Lark / Feishu groups, built on Claude: answers from your knowledge base and hands money, risk and dispute questions to a human.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/main.ts",
@@ -12,7 +12,9 @@
     "export-history": "tsx scripts/export-history.ts",
     "list-chats": "tsx scripts/list-chats.ts",
     "sync-helpcenter": "tsx scripts/sync-helpcenter.ts",
-    "self-test": "tsx scripts/self-test.ts"
+    "self-test": "tsx scripts/self-test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "test": "node --import tsx --test tests/safety.test.ts tests/kb.test.ts tests/config.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.60.0",
@@ -26,5 +28,20 @@
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacklee81899/lark-sales-assistant.git"
+  },
+  "keywords": [
+    "lark",
+    "feishu",
+    "claude",
+    "chatbot",
+    "customer-support",
+    "knowledge-base",
+    "rag",
+    "human-in-the-loop"
+  ]
 }

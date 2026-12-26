@@ -286,7 +286,7 @@ async function handleQuestion(items: Incoming[]): Promise<void> {
     return;
   }
 
-  // Only Help Center links go to Sales (the team wiki is internal / L3 confidential)
+  // Only Help Center links go to Sales (the team wiki is internal)
   const links = entries.filter((e) => e.url && e.id.startsWith('HC-') && ans.sources.includes(e.id)).map((e) => ({ title: e.title, url: e.url }));
   // No matching article? Still point Sales to the Help Center search, which always shows the latest content
   if (!links.length && platform) links.push({ title: u.sales_language === 'zh' ? '在 Help Center 搜索相关文章' : 'Search the Help Center for this topic', url: helpCenterSearchUrl(platform, u.search_terms) });

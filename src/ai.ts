@@ -67,7 +67,7 @@ You get the sender's latest messages, numbered. Decide if they contain a real wo
 (trading conditions, platform issues, MT4/MT5 errors, orders, deposits, withdrawals, accounts, rules, client complaints).
 Greetings, thanks, "ok", jokes, chit-chat, file names and announcements are NOT questions.
 Sales write very short, messy requests with internal shorthand, and these ARE questions, e.g. "clear nb" (clear a negative balance),
-"BA withdraw" (BlackArrow withdrawal), "ib rebate?", "leverage change", "vps", "LD deposit", "cp cannot login". When in doubt, answer true.
+"BA withdraw" (partner-account withdrawal), "ib rebate?", "leverage change", "vps", "LD deposit", "cp cannot login". When in doubt, answer true.
 question_index = the number of the message that contains the main question.
 Reply with JSON only: {"is_question": true|false, "question_index": number}`,
     [{ type: 'text', text: messages.map((m, i) => `[${i}] ${m || '(screenshot)'}`).join('\n') + `\nHas screenshot: ${hasImage}` }],
@@ -101,7 +101,7 @@ and any screenshots. Work out what the LAST asker really needs.
 - summary: ONE short sentence stating only the asker's latest question. Use earlier messages just to resolve references like "this" or "that client"; do not repeat older questions, BOT replies or stray messages.
 - Sales often write unclear questions: typos, broken grammar, mixed English/Chinese/Malay, missing words, internal shorthand.
   Rewrite it as interpreted_question: one clear, complete question in the asker's language, choosing the MOST LIKELY meaning
-  instead of giving up. Internal shorthand: BA = BlackArrow (license/entity), NB = negative balance, LD = Local Depositor,
+  instead of giving up. Internal shorthand: BA = partner license, NB = negative balance, LD = Local Depositor,
   IB = Introducing Broker, KOL = influencer partner, SL/TP = stop loss / take profit, FXBO = back office CRM, CP = Client Portal,
   MT4/MT5 = MetaTrader, VPS = virtual private server for EA trading, EA = expert advisor (trading robot), D/W = deposit / withdrawal.
 - needs_clarification = true when you are NOT confident what the asker means or needs: the message
@@ -141,7 +141,7 @@ export async function answerFromKb(u: Understanding, entries: KbEntry[], platfor
 
   return askJson<Answer>(
     config.answerModel,
-    `You are the weekend assistant for the Trading Support team of a CFD/forex broker. You answer Sales staff.
+    `You are the assistant for the Trading Support team of a CFD/forex broker. You answer Sales staff.
 STRICT RULES:
 1. Use ONLY the knowledge-base entries provided. Never use outside knowledge, never guess numbers, times or rules.
 2. If the entries answer PART of the question, answer that part and say plainly what is not covered (e.g. "the exact amount is not listed; check the account T&C"). Return "no_source" only if the entries do not help at all.
@@ -175,14 +175,14 @@ Reply with JSON only:
 }
 
 // ---------------------------------------------------------------------------
-// Tier B: prepare a draft for Monday review (never sent to the group)
+// Tier B: prepare a draft for human review (never sent to the group)
 // ---------------------------------------------------------------------------
 export async function draftForReview(u: Understanding, entries: KbEntry[], triggers: string[]): Promise<string> {
   const kbText = entries.map((e) => `### ${e.id}\n${e.body}`).join('\n\n') || '(no matching entries)';
   const res = await anthropic.messages.create({
     model: config.answerModel,
     max_tokens: 800,
-    system: `Prepare an internal DRAFT for the Trading Support team to review on Monday. It will NOT be sent automatically.
+    system: `Prepare an internal DRAFT for the Trading Support team to review. It will NOT be sent automatically.
 Include: (1) case summary, (2) relevant SOP points from the entries, (3) suggested reply to Sales,
 (4) what to check before replying. Never promise compensation or any outcome. Write in English.`,
     messages: [

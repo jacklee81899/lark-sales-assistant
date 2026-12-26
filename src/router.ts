@@ -1,5 +1,5 @@
 /**
- * Hard safety rules. If any of these words appear, the case is Tier B (draft only, human review Monday).
+ * Hard safety rules. If any of these words appear, the case is Tier B (draft only, human review).
  * This check runs in code BEFORE and AFTER the AI, so the AI can never downgrade a money/risk case.
  * Add or remove words here as the team learns. Matching is case-insensitive.
  */
@@ -16,7 +16,7 @@ const TIER_B_KEYWORDS = [
   // unauthorised trading / account security
   'not opened by', "didn't open", 'did not open', 'not open by', 'unauthori', 'hacked', 'someone login', '不是我开', '没开过', '被盗', '盗号',
   // compliance / country eligibility
-  'jurisdiction', 'accept client', 'clients from', 'client from iran', 'sanction', 'restricted countr', 'allowed countr', 'which countries',
+  'jurisdiction', 'accept client', 'clients from', 'sanction', 'restricted countr', 'allowed countr', 'which countries',
   '哪些国家', '国家可以开户', '制裁',
   // trade execution disputes
   'slippage', 'requote', 'stop out dispute', 'wrong price', 'off quote', 'price spike', 'negative balance',
