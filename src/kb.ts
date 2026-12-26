@@ -3,7 +3,7 @@ import { config } from './config.js';
 
 /**
  * Knowledge base = Markdown files under kb/ with a small front-matter header.
- * Version 1 search is keyword scoring (fast, free, predictable).
+ * Search is keyword scoring (fast, free, predictable).
  * It can be swapped for embedding search later without changing callers.
  */
 export interface KbEntry {
@@ -48,8 +48,8 @@ async function walk(dir: URL): Promise<URL[]> {
   return out;
 }
 
-function parseEntry(raw: string, file: string): KbEntry | null {
-  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+export function parseEntry(raw: string, file: string): KbEntry | null {
+  const m = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) return null;
   const meta: Record<string, string> = {};
   for (const line of m[1].split('\n')) {

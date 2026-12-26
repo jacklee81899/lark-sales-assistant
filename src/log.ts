@@ -4,7 +4,7 @@ import type { Tier } from './router.js';
 
 /**
  * Every handled question is written here (one JSON line each).
- * Version 1 writes a local file; the Lark Base writer + Monday report come next.
+ * Version 1 writes a local file; a Lark Base writer could be added later.
  * The local file doubles as a backup of what the bot said.
  */
 export interface QaRecord {

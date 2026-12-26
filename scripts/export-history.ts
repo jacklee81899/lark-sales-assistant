@@ -17,12 +17,12 @@ import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import * as lark from '@larksuiteoapi/node-sdk';
 import Anthropic from '@anthropic-ai/sdk';
 
-const MONTHS = Number(process.env.HISTORY_MONTHS ?? 6);
+const MONTHS = Number(process.env.HISTORY_MONTHS || 6);
 const SINCE_MS = Date.now() - MONTHS * 30 * 24 * 3600 * 1000;
 // Who counts as SUPPORT in old chats. Separate from TEAM_OPEN_IDS so testing can keep that one empty.
 const TEAM = new Set((process.env.HISTORY_TEAM_OPEN_IDS || process.env.TEAM_OPEN_IDS || '').split(',').map((s) => s.trim()).filter(Boolean));
 if (!TEAM.size) { console.error('Set HISTORY_TEAM_OPEN_IDS (Trading Support members) in .env first.'); process.exit(1); }
-const MODEL = process.env.ANSWER_MODEL ?? 'claude-sonnet-5-5';
+const MODEL = process.env.ANSWER_MODEL || 'claude-sonnet-5-5';
 
 const client = new lark.Client({
   appId: process.env.LARK_APP_ID!,

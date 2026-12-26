@@ -118,7 +118,7 @@ export async function forgetThread(rootId: string): Promise<boolean> {
   return true;
 }
 
-/** Replies the team sends through the "Trading Support EN" ticket bot look like: "💬 <Agent Name> (Trading Support) · TS-00001 <text>" */
+/** Replies the team sends through the ticket bot look like: "💬 <Agent Name> (Trading Support) · TS-00001 <text>" */
 export function isRelayedAgentReply(t: string): boolean {
   const names = (process.env.KB_AGENT_NAMES ?? '').split(',').map((n) => n.trim().toLowerCase()).filter(Boolean);
   const who = t.split('(Trading Support)')[0].toLowerCase();

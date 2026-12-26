@@ -13,5 +13,6 @@ echo Installing packages, please wait...
 call npm install
 echo.
 echo Done. Next: open .env and fill in LARK_APP_ID, LARK_APP_SECRET and ANTHROPIC_API_KEY.
+if not exist .env copy .env.example .env >nul
 notepad .env
 pause

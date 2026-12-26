@@ -1,5 +1,5 @@
 /**
- * Bridge to the Trading Support EN helpdesk bot (lark-helpdesk-bot, Python) running on the same computer.
+ * Bridge to the companion helpdesk bot (lark-helpdesk-bot, Python) running on the same computer.
  * Lark does not let one bot see another bot's messages, so the two talk through a shared file:
  *   BRIDGE_DIR/events.jsonl  - one JSON line per event, written here, read by the helpdesk bot
  * Events:
